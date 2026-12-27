@@ -9,7 +9,16 @@
   <a href="https://github.com/moccalatte/muse-deck/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/moccalatte/muse-deck/total?style=flat-square"></a>
 </p>
 
-# Muse Deck
+# Muse Deck — Linux arm64 fork
+
+> **This fork adds a Linux arm64 build.** The app is
+> [Muse Deck](https://github.com/moccalatte/muse-deck), made by
+> [moccalatte](https://github.com/moccalatte). All credit for it goes
+> there — thank you! The app code here is unchanged; see
+> [Linux arm64](#linux-arm64) and [Credits](#credits).
+>
+> *Fork ini menambahkan versi Linux arm64. Aplikasi aslinya dibuat oleh
+> moccalatte, terima kasih banyak!*
 
 **Many [muse.ai](https://muse.ai) accounts in one window,
 each signed in separately, with a one-click built-in VPN.**
@@ -24,8 +33,32 @@ no-VPN/proxy mode, and room notifications. Full list:
 [release notes](docs/release-notes/v0.5.0.md) ·
 [CHANGELOG](CHANGELOG.md).
 
+## Linux arm64
+
+For arm64 (aarch64) laptops and PCs on **Ubuntu 24.04 or newer**, or
+another distribution with glibc 2.39+ and WebKitGTK 4.1.
+
+1. Open the **Actions** tab, pick **Linux arm64**, then **Run
+   workflow**. It builds this source on a native arm64 runner.
+2. When it finishes, download **muse-deck-linux-arm64** from the run
+   page. It holds a `.deb`, an `.AppImage`, and `SHA256SUMS.txt`.
+3. Unzip it and install:
+
+   ```bash
+   sudo apt install ./Muse*_arm64.deb
+   ```
+
+Good to know:
+
+- This is not an official Muse Deck release. Please report arm64
+  problems here, not to the original project.
+- The in-app updater finds no arm64 installer, because the original
+  project does not publish one. To update, sync this fork and run the
+  workflow again.
+
 ## Download
 
+These are the original project's releases for every other platform.
 One release page for every platform, with one `SHA256SUMS.txt`:
 [github.com/moccalatte/muse-deck/releases/latest](https://github.com/moccalatte/muse-deck/releases/latest)
 
@@ -34,6 +67,7 @@ One release page for every platform, with one `SHA256SUMS.txt`:
 | Windows 10/11 | `Muse.Deck_0.5.0_x64-setup.exe` |
 | macOS 14+ | `Muse.Deck_0.5.0_aarch64.dmg` (Apple Silicon) or `_x64.dmg` (Intel) |
 | Linux x64 | `Muse.Deck_0.5.0_amd64.deb` or `.AppImage` |
+| Linux arm64 | See [Linux arm64](#linux-arm64) (this fork) |
 | Android 8.0+ | `MuseDeck-0.5.0-android.apk` |
 
 Installers are not code-signed yet, so your OS may warn once:
@@ -199,6 +233,17 @@ Desktop is Tauri 2 (Rust core, system webview); Android is
 Kotlin in [`android/`](android/). See
 [`docs/BLUEPRINT.md`](docs/BLUEPRINT.md) for the architecture and
 `AGENTS.md` for the hard rules.
+
+## Credits
+
+Muse Deck was created by [moccalatte](https://github.com/moccalatte) and
+its contributors. Thank you for building it and sharing it as open
+source!
+
+- Original project: <https://github.com/moccalatte/muse-deck>
+- Original releases: <https://github.com/moccalatte/muse-deck/releases>
+
+This fork only adds the arm64 build workflow and these README notes.
 
 ## Disclaimer
 

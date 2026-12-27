@@ -1,0 +1,52 @@
+name: Linux arm64
+
+# Upstream only releases Linux x64. This builds the same source for arm64
+# on a native arm64 runner; no app code is changed. Start it by hand from
+# the Actions tab and download the installers from the finished run.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    env:
+      TARGET: aarch64-unknown-linux-gnu
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev libsoup-3.0-dev libjavascriptcoregtk-4.1-dev libdbus-1-dev patchelf xdg-utils
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ env.TARGET }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - run: node scripts/fetch-wireproxy.mjs "$TARGET"
+      - run: node scripts/fetch-xray.mjs "$TARGET"
+      - name: Test
+        run: |
+          npm run typecheck
+          cargo test --manifest-path src-tauri/Cargo.toml
+      - name: Build installers
+        run: npx tauri build --target "$TARGET" --bundles deb,appimage
+      - name: Checksums
+        working-directory: src-tauri/target/aarch64-unknown-linux-gnu/release/bundle
+        run: sha256sum deb/*.deb appimage/*.AppImage | tee SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: muse-deck-linux-arm64
+          if-no-files-found: error
+          path: |
+            src-tauri/target/aarch64-unknown-linux-gnu/release/bundle/deb/*.deb
+            src-tauri/target/aarch64-unknown-linux-gnu/release/bundle/appimage/*.AppImage
+            src-tauri/target/aarch64-unknown-linux-gnu/release/bundle/SHA256SUMS.txt
